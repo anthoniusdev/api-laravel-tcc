@@ -11,7 +11,7 @@ class StoreCommunityRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->check() && auth()->user()->guardian() !== null;
+        return auth()->check() && auth()->user()->guardian !== null;
     }
 
     /**

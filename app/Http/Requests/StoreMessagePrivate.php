@@ -22,7 +22,7 @@ class StoreMessagePrivate extends FormRequest
     public function rules(): array
     {
         return [
-            'receiver_id' => 'required|integer|exists:guardians,id|different:sender_id',
+            'receiver_id' => 'required|string|exists:guardians,id',
             'content' => 'required_without:attachment|nullable|string|max:2000',
             'attachment' => 'required_without:content|nullable|file|mimes:jpeg,jpg,png,gif,mp4,mov,avi|max:10240',
             // Max
@@ -34,7 +34,7 @@ class StoreMessagePrivate extends FormRequest
     {
         return [
             'receiver_id.required' => 'O ID do destinatário é obrigatório.',
-            'receiver_id.integer' => 'O ID do destinatário deve ser um número inteiro.',
+            'receiver_id.string' => 'O ID do destinatário deve ser um uuid.',
             'receiver_id.exists' => 'O destinatário especificado não existe.',
             'receiver_id.different' => 'O remetente e o destinatário devem ser diferentes.',
             'content.required_without' => 'O conteúdo da mensagem é obrigatório quando nenhum anexo é fornecido.',

@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
 class CommunityGuardian extends Pivot
 {
+    use HasUuids;
     protected $table = 'community_guardians';
 
     protected $fillable = [

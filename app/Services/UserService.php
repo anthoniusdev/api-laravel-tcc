@@ -10,7 +10,6 @@ class UserService
 {
     public function createUser(array $attributes)
     {
-//        dd($attributes);
         return DB::transaction(function () use ($attributes) {
             return User::create([
                 'username' => $attributes['username'],
@@ -50,5 +49,21 @@ class UserService
         Auth::logout();
 
     }
+
+    public function updateUser(array $attributes, User $user)
+    {
+        return DB::transaction(function () use ($attributes, $user) {
+            if (isset($attributes['username'])) {
+                $user->username = $attributes['username'];
+            }
+            if (isset($attributes['email'])) {
+                $user->email = $attributes['email'];
+            }
+            if (isset($attributes['password'])) {
+                $user->password = bcrypt($attributes['password']);
+            }
+            $user->save();
+            return $user;
+        });
+    }
 }
-            

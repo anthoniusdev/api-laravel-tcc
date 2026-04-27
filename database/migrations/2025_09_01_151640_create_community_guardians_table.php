@@ -11,8 +11,9 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('community_guardians', function (Blueprint $table) {
-            $table->foreignId('community_id')->constrained()->onDelete('cascade');
-            $table->foreignId('guardian_id')->constrained()->onDelete('cascade');
+            $table->uuid('id')->primary();
+            $table->foreignUuid('community_id')->constrained()->onDelete('cascade');
+            $table->foreignUuid('guardian_id')->constrained()->onDelete('cascade');
             $table->enum('role', ['admin', 'member'])->default('member');
             $table->unique(['community_id', 'guardian_id']);
             $table->timestamps();

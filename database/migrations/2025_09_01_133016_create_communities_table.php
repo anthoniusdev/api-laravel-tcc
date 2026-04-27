@@ -12,12 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('communities', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id')->primary();
             $table->string('image_url')->nullable();
             $table->string('name')->unique();
             $table->string('description')->nullable();
             $table->boolean('is_active')->default(true);
-            $table->foreignId('created_by')->constrained('users', 'id');
+            $table->foreignUuid('created_by')->constrained('users', 'id');
 //            TODO adicionar configurações de privacidade
             $table->timestamps();
         });
