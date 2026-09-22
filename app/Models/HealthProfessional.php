@@ -5,8 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class HealthProfessional extends Model
 {
@@ -21,13 +21,18 @@ class HealthProfessional extends Model
         'email',
         'phone_verified_at',
         'photo_profile_path',
-        'speciality',
+        'specialty',
         'cpf',
         'professional_registration_number',
         'registration_type',
         'bio',
         'years_of_experience'
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id', 'id');
+    }
 
     public function clinics(): BelongsToMany
     {

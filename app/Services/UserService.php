@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class UserService
 {
@@ -14,13 +15,14 @@ class UserService
             return User::create([
                 'username' => $attributes['username'],
                 'email' => $attributes['email'],
-                'password' => bcrypt($attributes['password'])
+                'password' => Hash::make($attributes['password'])
             ]);
         });
     }
 
     public function login(array $credentials)
     {
+//        return $credentials;
         if (Auth::attempt([
                 'email' => $credentials['username'],
                 'password' => $credentials['password']
@@ -29,11 +31,16 @@ class UserService
                 'username' => $credentials['username'],
                 'password' => $credentials['password']
             ])) {
-            $user = Auth::user();
-            if($user->guardian){
-                $user->load('guardian');
-            }
+//            $user = User::findOrFail(Auth::id());
+            $user = User::query()
+                ->with(['guardian', 'healthProfessional'])
+                ->findOrFail(Auth::id());
+
+            $profileService = new UserProfileService();
+            $user->profile_type = $profileService->getProfileType($user);
+
             $token = $user->createToken('auth_token')->plainTextToken;
+
             return [
                 'access_token' => $token,
                 'token_type' => 'Bearer',

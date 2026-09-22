@@ -25,7 +25,7 @@ class StoreHealthProfessionalRequest extends FormRequest
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
             'username' => 'required|string|max:255|unique:users,username',
-            'email' => 'required|string|email|max:255',
+            'email' => 'required|string|email|max:255|unique:users,email',
             'phone' => 'required|string|max:15',
             'password' => 'required|string|min:8|confirmed',
             'photo_profile' => 'nullable|image|max:2048',
@@ -45,7 +45,6 @@ class StoreHealthProfessionalRequest extends FormRequest
             'clinics.*.cep' => 'nullable|string|max:20',
             'clinics.*.phone' => 'nullable|string|max:15',
             'clinics.*.email' => 'nullable|string|email|max:255',
-
         ];
     }
 
@@ -61,6 +60,7 @@ class StoreHealthProfessionalRequest extends FormRequest
             'username.unique' => 'Este nome de usuário já está em uso.',
             'email.required' => 'O campo e-mail é obrigatório.',
             'email.email' => 'O e-mail deve ser válido.',
+            'email.unique' => 'Este e-mail já está em uso.',
             'phone.required' => 'O campo telefone é obrigatório.',
             'phone.unique' => 'Este telefone já está em uso.',
             'password.required' => 'O campo senha é obrigatório.',

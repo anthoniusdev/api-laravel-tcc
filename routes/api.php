@@ -29,6 +29,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/my', [CommunityController::class, 'myCommunities']);
         Route::get('/top', [CommunityController::class, 'top']);
         Route::get('/{community}', [CommunityController::class, 'show']);
+        Route::patch('/{community}', [CommunityController::class, 'update']);
         Route::get('/{community}/not-members', [CommunityController::class, 'notMembers']);
         Route::get('/{community}/members', [CommunityController::class, 'members']);
         Route::get('/{community}/admins', [CommunityController::class, 'admins']);
@@ -54,13 +55,14 @@ Route::middleware('auth:sanctum')->group(function () {
 //    });
     Route::group(['prefix' => 'message-private'], function () {
         Route::get('/conversations', [\App\Http\Controllers\MessagePrivateController::class, 'getConversations']);
-        Route::get('/conversation/{guardian}', [\App\Http\Controllers\MessagePrivateController::class, 'getConversationWith']);
-        Route::post('/conversation/{guardian}/mark-read', [\App\Http\Controllers\MessagePrivateController::class, 'markConversationAsRead']);
+        Route::get('/conversation/{participantId}', [\App\Http\Controllers\MessagePrivateController::class, 'getConversationWith']);
+        Route::post('/conversation/{participantId}/mark-read', [\App\Http\Controllers\MessagePrivateController::class, 'markConversationAsRead']);
         Route::post('/', [\App\Http\Controllers\MessagePrivateController::class, 'store']);
         Route::get('/new', [\App\Http\Controllers\MessagePrivateController::class, 'getNewMessages']);
         Route::get('/unread', [\App\Http\Controllers\MessagePrivateController::class, 'getUnreadMessages']);
     });
     Route::group(['prefix' => 'health-professional'], function () {
+        Route::get('/search', [HealthProfessionalController::class, 'search']);
         Route::get('/me', [HealthProfessionalController::class, 'me']);
         Route::get('/', [HealthProfessionalController::class, 'index']);
     });
@@ -73,4 +75,3 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 });
 Route::post('/health-professional', [HealthProfessionalController::class, 'store']);
-

@@ -75,7 +75,9 @@ class CommunityController extends Controller
     public function update(UpdateCommunityRequest $request, Community $community)
     {
         try {
-            $communityUpdated = (new CommunityService())->updateCommunity($community, $request->validated());
+            $data = $request->validated();
+            $photoProfile = $request->file('image');
+            $communityUpdated = new CommunityService()->updateCommunity($community, $request->validated());
             if (!$communityUpdated) {
                 throw new \Exception('Community update failed');
             }

@@ -2,6 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Guardian;
+use App\Models\HealthProfessional;
+use App\Models\User;
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreMessagePrivate extends FormRequest
@@ -22,21 +26,36 @@ class StoreMessagePrivate extends FormRequest
     public function rules(): array
     {
         return [
-            'receiver_id' => 'required|string|exists:guardians,id',
+            'receiver_id' => [
+                'required',
+                'string',
+                function (string $attribute, mixed $value, Closure $fail) {
+                    $exists = Guardian::query()->whereKey($value)->exists()
+                        || HealthProfessional::query()->whereKey($value)->exists()
+                        || User::query()
+                            ->whereKey($value)
+                            ->where(function ($query) {
+                                $query->whereHas('guardian')
+                                    ->orWhereHas('healthProfessional');
+                            })
+                            ->exists();
+
+                    if (!$exists) {
+                        $fail('O destinatário especificado não existe.');
+                    }
+                }
+            ],
             'content' => 'required_without:attachment|nullable|string|max:2000',
             'attachment' => 'required_without:content|nullable|file|mimes:jpeg,jpg,png,gif,mp4,mov,avi|max:10240',
-            // Max
             'attachment_type' => 'required_with:attachment|in:image,video',
         ];
     }
 
-    public function message(): array
+    public function messages(): array
     {
         return [
             'receiver_id.required' => 'O ID do destinatário é obrigatório.',
             'receiver_id.string' => 'O ID do destinatário deve ser um uuid.',
-            'receiver_id.exists' => 'O destinatário especificado não existe.',
-            'receiver_id.different' => 'O remetente e o destinatário devem ser diferentes.',
             'content.required_without' => 'O conteúdo da mensagem é obrigatório quando nenhum anexo é fornecido.',
             'content.string' => 'O conteúdo da mensagem deve ser uma string.',
             'content.max' => 'O conteúdo da mensagem não pode ter mais de 2000 caracteres.',

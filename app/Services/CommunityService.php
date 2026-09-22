@@ -67,9 +67,13 @@ class CommunityService
         }
     }
 
-    public function updateCommunity(Community $community, array $attributes): Community|bool
+    public function updateCommunity(Community $community, array $attributes, ?UploadedFile $photoProfile = null): Community|bool
     {
         try {
+            if($photoProfile){
+                $path = $photoProfile->store('communities', 'public');
+                $attributes['photo_profile_path'] = $path;
+            }
             DB::transaction(function () use ($community, $attributes) {
                 $community->update($attributes);
             });
